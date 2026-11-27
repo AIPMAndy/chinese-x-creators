@@ -1,0 +1,84 @@
+# 中文 X 千万级商业化研究库
+
+> 📊 中文 X 千万级商业化研究库：29 位创作者公开证据档案、千万级候选、收入归因与可复制的增长路径，每个数字都有出处
+
+- 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
+- 开源仓库：https://github.com/AIPMAndy/chinese-x-creators
+- 在线地址：https://aipmandy.github.io/chinese-x-creators/
+- 许可：MIT
+- 语言：中文（zh-CN）
+- 最近更新：2026-11-06
+
+## 这是什么
+
+Chinese X Creator Income Handbook · 开源、可核查、持续维护
+🌐 在线研究网站https://aipmandy.github.io/chinese-x-creators/ · 🔎 千万级调查线索https://aipmandy.github.io/chinese-x-creators/investigations.html · 🧾 收入证据账本https://aipmandy.github.io/chinese-x-creators/evidence.html · ⚖️ 双人对比https://aipmandy.github.io/chinese-x-creators/compare.html · ℹ️ 关于项目docs/about.html · 📖 X
+
+## 主要页面
+
+- [关于项目 | 中文 X 创作者商业化图鉴](https://aipmandy.github.io/chinese-x-creators/about.html)
+- [阿川 AI thinking｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/ai-jacksaku.html)
+- [鱼总聊 AI｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/ai-jasonyu.html)
+- [邵艾伦 Alan｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/alanshao111.html)
+- [Blank｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/blankwebdev.html)
+- [刘小排｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/bourneliu66.html)
+- [泊舟｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/bozhou-ai.html)
+- [Damon Chen｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/damonchen.html)
+- [宝玉｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/dotey.html)
+- [看不懂的 SOL｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/dtdt666.html)
+- [哥飞｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/gefei55.html)
+- [余温｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/gkxspace.html)
+- [James（出海去访谈）｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/go-indie-james.html)
+- [Jason Zhu / GoSailGlobal｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/gosailglobal.html)
+- [Jacky Chou｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/indexsy.html)
+- [indie_maker_fox｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/indie-maker-fox.html)
+- [Jessi Cao｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/jessi-cao.html)
+- [数字生命卡兹克｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/khazix0918.html)
+- [李继刚｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/lijigang.html)
+- [铁锤人｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/lxfater.html)
+- [歸藏｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/op7418.html)
+- [Orange AI｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/oran-ge.html)
+- [sitin｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/sitinme.html)
+- [Tony 出海｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/tonychuhai.html)
+- [Eric 出海｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/utoolai.html)
+- [小耳朵 sir｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/watreejane.html)
+- [weijunext｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/weijunext.html)
+- [熠辉｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/yihui-indie.html)
+- [YC Yucheng｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/yucheng.html)
+- [AI 奶爸｜中文 X 商业化案例 - AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/cases/zstmfhy.html)
+- [创作者对比 | 中文 X 创作者商业化图鉴](https://aipmandy.github.io/chinese-x-creators/compare.html)
+- [收入证据账本 | 中文 X 创作者商业化图鉴](https://aipmandy.github.io/chinese-x-creators/evidence.html)
+- [中文 X 创作者商业化图鉴：中文 X（推特）创作者收入与商业模式研究 | AI 酋长 Andy](https://aipmandy.github.io/chinese-x-creators/)
+- [千万级营收研究线索 | 中文 X 创作者商业化图鉴](https://aipmandy.github.io/chinese-x-creators/investigations.html)
+
+## 内容目录
+
+- 效果预览
+- V4 · 新的千万级线索调查（2026-11-01）
+- V3 · 研究工具与数据维护
+- 一、优先研究的高营收候选
+- 二、已经有收入线索的可复盘案例
+- 三、研究模型
+- 四、网站功能
+- 五、快速运行
+- 技术栈
+- 六、怎么长期维护
+- 七、伦理、版权与商业关系
+- License
+- 作者
+
+## 关键事实
+
+- 名称：中文 X 千万级商业化研究库
+- 类型：中文开源项目
+- 许可：MIT
+- 语言：中文
+- 最近更新：2026-11-06
+- 仓库：https://github.com/AIPMAndy/chinese-x-creators
+
+## 相关链接
+
+- [作者官网](https://metaver.vip/)
+- [GitHub 主页](https://github.com/AIPMAndy/AIPMAndy)
+- [开源总目录](https://aipmandy.github.io/)
+- [机器可读摘要](https://aipmandy.github.io/chinese-x-creators/llms.txt)
