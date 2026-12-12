@@ -46,48 +46,98 @@ def head(title, description, canonical, base=""):
       <meta property="og:image" content="{safe_url(CFG['siteUrl']+'assets/og-image.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
       <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{safe_url(CFG['siteUrl']+'assets/og-image.png')}"><meta name="twitter:creator" content="@AIPMAndy"><meta name="author" content="AI 酋长 Andy">
       <link rel="canonical" href="{safe_url(canonical)}"><link rel="icon" type="image/svg+xml" href="{base}assets/logo.svg"><link rel="apple-touch-icon" href="{base}assets/apple-touch-icon.png"><link rel="stylesheet" href="{base}assets/style.css">
-      </head><body>'''
+      <style>
+.andy-contact{{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:#f3f6f8;color:#23394b;font:500 14px/1.5 system-ui,sans-serif;text-align:center}}
+.andy-contact :is(a,button){{display:inline-flex;align-items:center;min-height:44px;color:#174d70;text-decoration:underline;text-underline-offset:4px;font:inherit}}
+.andy-contact code{{color:inherit;background:none;font-size:15px;padding:0;user-select:all}}
+.andy-contact button{{font-weight:650;cursor:pointer;background:#174d70;color:#fff;padding:4px 14px;border:none;border-radius:9px;text-decoration:none}}
+.andy-contact :focus-visible{{outline:3px solid #ad4900;outline-offset:3px}}
+.andy-contact [role=status]:not(:empty){{flex-basis:100%}}
+.andy-contact [role=status]:empty{{display:contents}}
+</style></head><body>'''
 
 
-def card(c):
-    stage = c['stage']; slug = c['id']
-    key = ' '.join([c['name'],c.get('handle',''),c['focus'],c['category'],c['headline'],*c['businessModel']])
-    badge = "chip" if stage in ('千万级候选','百万级实战','百万以下实战','海外对照') else "chip wait"
+LABELS = {'出海':'Global markets','AI / 咨询':'AI / consulting','内容':'Content','SEO / 出海':'SEO / global','SaaS / 出海':'SaaS / global',
+          '千万级候选':'¥10M candidates','百万级实战':'¥1M+ cases','百万以下实战':'Below ¥1M',
+          '海外对照':'International','研究观察':'Observed','身份待核':'Identity pending'}
+GRADES = {'A':('独立核验','Verifiable'),'B':('本人自述','Self-report'),'C':('第三方转述','Secondhand'),'D':('待补证','Unresolved')}
+
+
+def pair(zh,en):
+    return f'<span data-en="{esc(en)}">{esc(zh)}</span>'
+
+
+def option(value,zh,en):
+    return f'<option value="{esc(value)}" data-en="{esc(en)}">{esc(zh)}</option>'
+
+
+MODEL_TERMS = {
+    "订阅": "subscription",
+    "广告": "ads advertising",
+    "返佣": "commissions",
+    "社群": "community",
+    "咨询": "consulting",
+    "课程": "course",
+    "开源": "open source",
+    "联盟": "affiliate",
+    "教育": "education",
+    "模板": "templates",
+    "工具": "tools",
+    "产品": "product",
+    "商单": "sponsorship",
+    "提示词": "prompts",
+    "服务": "services",
+    "软件": "software",
+    "内容": "content",
+    "创业": "startups",
+    "品牌": "brand",
+    "工作流": "workflows"
+}
+
+
+def card(c, translations):
+    slug = c['id']
+    record = translations.get(slug, {})
+    english = record.get('en') if record.get('source') == c['headline'] else None
+    grade = c.get('evidenceGrade','D')
+    search = ' '.join(filter(None,[slug,c['name'],c.get('handle'),c['focus'],c['category'],c['headline'],english,LABELS.get(c['category']),*c['businessModel']]))
+    models = ' '.join(c['businessModel'])
+    search += ' ' + ' '.join(en for zh,en in MODEL_TERMS.items() if zh in models)
+    handle = '@'+esc(c['handle']) if c.get('handle') else pair('身份待核','Identity pending')
+    category = pair(c['category'], LABELS.get(c['category'],c['category']))
+    stage = pair(c['stage'], LABELS.get(c['stage'],c['stage']))
     model = ' · '.join(c['businessModel'][:2])
-    return f'''<article class="creator-card" data-search="{esc(key)}" data-category="{esc(c['category'])}" data-stage="{esc(stage)}" data-tier="{esc(c.get('tier','observation'))}" data-grade="{esc(c.get('evidenceGrade','D'))}">
-      <div class="card-top"><div class="avatar" aria-hidden="true">{esc(c['initials'])}</div><span class="{badge}">{esc(stage)}</span></div>
-      <h3 class="card-name">{esc(c['name'])}</h3><p class="card-handle">{('@'+esc(c['handle'])) if c.get('handle') else 'X 账号身份待核对'}</p>
-      <p class="card-focus">{esc(model)}</p><p class="card-headline">{esc(c['headline'])}</p>
-      <p class="card-summary">{esc(c['summary'])}</p>
-      <div class="card-foot"><span>更新于 {esc(c['updatedAt'])}</span><a href="cases/{esc(slug)}.html" aria-label="阅读{esc(c['name'])}案例">阅读案例 ↗</a></div>
-    </article>'''
+    return f'''<article class="creator-card" data-id="{esc(slug)}" data-search="{esc(search)}" data-category="{esc(c['category'])}" data-stage="{esc(c['stage'])}" data-grade="{grade}">
+  <div class="identity"><div class="avatar" aria-hidden="true">{esc(c['initials'])}</div><div><h3>{esc(c['name'])}</h3><small>{handle} · {category}</small></div></div>
+  <div><span class="card-grade" data-level="{grade}">{grade} · {pair(*GRADES[grade])} / {stage}</span>
+  <p>{pair(c['headline'],english or c['headline'])}</p>
+  <details><summary>{pair('商业模式与摘要','Business model (Chinese)')}</summary>
+    <p lang="zh-CN">{esc(model)} · {esc(c['summary'])}</p><small>{esc(c['updatedAt'])}</small></details></div>
+  <div class="actions"><button type="button" aria-pressed="false">{pair('＋ 比较','+ Pair')}</button><a href="cases/{esc(slug)}.html">{pair('读案例','Case (ZH)')} ↗</a></div>
+</article>'''
 
 
 def home():
-    complete=len({claim['creator_id'] for claim in json.loads((ROOT/'data/revenue_claims.json').read_text(encoding='utf8'))})
-    candidates=len(CREATORS)-complete
-    ten=sum(1 for c in CREATORS if c['stage']=='千万级候选')
-    cards='\n'.join(card(c) for c in CREATORS)
+    template = (ROOT/'templates/site-index.html').read_text(encoding='utf8')
+    translations = json.loads((ROOT/'templates/home-en.json').read_text(encoding='utf8'))
+    claims = json.loads((ROOT/'data/revenue_claims.json').read_text(encoding='utf8'))
+    counts = {grade:sum(c.get('evidenceGrade','D') == grade for c in CREATORS) for grade in GRADES}
+    def choices(field):
+        return ''.join(option(key,key,LABELS.get(key,key)) for key in sorted({c[field] for c in CREATORS}))
     site_ld=json.dumps({"@context":"https://schema.org","@type":"WebSite","name":CFG['projectName'],"url":CFG['siteUrl'],"inLanguage":"zh-CN","description":"中文 X 创作者商业化研究库：公开证据、收入归因与商业模式拆解。","author":{"@type":"Person","name":"AI 酋长 Andy","alternateName":"AIPMAndy","url":"https://github.com/AIPMAndy","sameAs":["https://x.com/AIPMAndy","https://metaver.vip/"]},"sameAs":["https://github.com/AIPMAndy/chinese-x-creators"]},ensure_ascii=False).replace('<','\\u003c')
-    return head(CFG['projectName']+'：中文 X（推特）创作者收入与商业模式研究 | AI 酋长 Andy',f'中文 X 创作者商业化研究库：用可追溯的公开来源研究 {len(CREATORS)} 位中文 X（推特）创作者的真实收入、流量增长与商业模式，逐项区分个人净收入、公司营收、产品流水和 X 的独立贡献，附收入证据账本与 CSV 下载。',CFG['siteUrl'])+f'<script type="application/ld+json">{site_ld}</script>'+nav(True)+f'''
-    <main id="main">
-      <div class="wrap"><section class="hero"><span class="eyebrow">OPEN SOURCE / CREATOR ECONOMY</span>
-        <h1>找到千万级生意。<br><em>拆开每条收入证据。</em></h1>
-        <p>中文 X 商业化研究库。重点追踪年营收千万级创作者，独立设置海外英文圈对照组。个人净收入、公司营收、产品流水、X 的独立贡献，逐项严格区分。</p>
-        <div class="hero-actions"><a class="button primary" href="#cases">开始探索案例 <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/{esc(CFG['githubOwner'])}/{esc(CFG['repo'])}" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 ↗</a></div>
-        <span class="hero-note">所有金额均标注来源、期间与归属。自述收入未经独立审计。</span>
-        <div class="statbar"><div><strong>{len(CREATORS):02d}</strong><span>研究档案</span></div><div><strong>{ten:02d}</strong><span>千万营收候选 / 非审计认证</span></div><div><strong>{complete:02d}</strong><span>有收入主张的研究对象</span></div></div>
-      </section></div>
-      <section class="section" id="cases"><div class="wrap"><div class="section-header"><div><span class="eyebrow">CASE LIBRARY</span><h2 class="section-title">公开证据比头衔更重要。</h2><p class="section-subtitle">“年入千万”先过三道关：①收入是个人还是公司 ②实际年度还是年化估算 ③X贡献有无明确证据。当前没有独立审计支持的个人年净收千万案例。</p></div><span class="counter">显示 <span id="visible-count">{len(CREATORS)}</span> / {len(CREATORS)}</span></div>
-      <div class="toolbar"><label class="searchbox"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="搜索人名、账号、变现模式…" aria-label="搜索创作者"></label>
-        <select class="select" id="category" aria-label="选择领域"><option value="">全部领域</option>{''.join(f'<option value="{esc(k)}">{esc(k)}</option>' for k in sorted(set(c['category'] for c in CREATORS)))}</select><select class="select" id="stage" aria-label="选择案例状态"><option value="">全部状态</option>{''.join(f'<option value="{esc(k)}">{esc(k)}</option>' for k in ['千万级候选','百万级实战','百万以下实战','海外对照','研究观察','身份待核'] if any(c['stage']==k for c in CREATORS))}</select><select class="select" id="grade" aria-label="证据等级"><option value="">全部证据等级</option><option value="B">B · 本人公开自述</option><option value="C">C · 第三方转述</option><option value="D">D · 暂无收入数据</option></select></div>
-      <div class="cards" id="creator-grid">{cards}</div><div class="empty" id="empty" role="status">没有匹配的案例，试试其他关键词。</div>
-      <p class="legend">收入证据等级：A 可独立核验 / B 本人自述 / C 第三方转述 / D 未披露。中文区的两个“千万级候选”都尚未通过个人年净收入核验；海外对照样本不计入中文区主榜。<a href="data/claims.csv" download>下载创作者研究 CSV ↗</a></p></div></section>
-      <section class="section" id="method"><div class="wrap"><span class="eyebrow">OUR METHOD</span><h2 class="section-title">严格验证。公开纠错。每周更新。</h2><p class="section-subtitle">把公开事实与商业推断分开。我们关注可执行的方法，也认真记录失败与成本。</p>
-      <div class="feature-grid" style="margin-top:26px"><div class="feature"><span class="feature-index">01 / EVIDENCE</span><h3>逐项核实收入</h3><p>每个数字都记录金额、币种、期间、收入口径与来源。产品营收、个人收入和利润绝不混用。</p></div><div class="feature"><span class="feature-index">02 / ATTRIBUTION</span><h3>区分 X 与其他渠道</h3><p>经营者通常有网站、私域和搜索流量。没有渠道证据，就诚实标注“X 贡献未知”。</p></div><div class="feature"><span class="feature-index">03 / REPLICATION</span><h3>提炼可以实践的步骤</h3><p>拆解内容定位、价值交付、获取第一位客户及后续复购，避免空泛地劝你“坚持输出”。</p></div><div class="feature"><span class="feature-index">04 / CORRECTION</span><h3>开源、持续纠错</h3><p>任何人都可以提交原始证据、反例和更新。争议数字优先标记不确定性，不制造神话。</p></div></div>
-      <div class="quote-banner"><h2>看完案例，下一步就是自己做一次。</h2><p>这里有从选题、内容到获客与成交的实操思路。想结合你的行业经验做个人 AI + IP，也可以通过 Andy 的网站联系。</p><a class="button" href="{safe_url(CFG['serviceUrl'])}" target="_blank" rel="noopener noreferrer">了解 Andy 的服务 / 微信联系 ↗</a></div>
-      </div></section>
-    </main>'''+footer(True)+'''<script defer src="assets/app.js"></script></body></html>'''
+    values = {
+        'SCHEMA':site_ld,
+        'TOTAL':str(len(CREATORS)),
+        'TEN':str(sum(c['stage']=='千万级候选' for c in CREATORS)),
+        'CLAIMS':str(len({c['creator_id'] for c in claims})),
+        'MARKS':''.join(f'<i data-level="{k}"></i>'*v for k,v in counts.items()),
+        'GRADES':''.join(f'<button type="button" data-level="{k}" aria-pressed="false">{k} {pair(*GRADES[k])} {v}</button>' for k,v in counts.items() if v),
+        'OPTIONS':''.join(option(k,k+' · '+zh,k+' · '+en) for k,(zh,en) in GRADES.items() if counts[k]),
+        'CATEGORIES':choices('category'),
+        'STAGES':choices('stage'),
+        'CARDS':'\n'.join(card(c,translations) for c in CREATORS),
+    }
+    return re.sub(r'@@([A-Z]+)@@',lambda token:values[token[1]],template)
 
 
 def li(items):
@@ -117,7 +167,13 @@ def detail(c):
     <h2>07 / 公开来源</h2><ol class="sources">{sources}</ol>
     <p class="callout">纠错与补充：若发现金额、统计口径或来源有误，请在 GitHub 提交 Issue，并附公开原始链接。我们优先修正错误，不将未经证实的主张包装成成功案例。</p>
     </article><aside class="aside"><h3>读完了，开始实践。</h3><p>建议先完成一项可验证的产出，再研究营销。工具、咨询、课程各有不同成本，先算清楚。</p><a class="button primary" href="{safe_url(CFG['otherOpenSource'])}" target="_blank" rel="noopener noreferrer">X 保姆级赚钱指南 ↗</a><a class="button secondary" href="{safe_url(CFG['serviceUrl'])}" target="_blank" rel="noopener noreferrer">Andy 咨询 / 微信联系 ↗</a><div class="mini-note">由 AI 酋长 Andy 基于公开资料独立整理，未经案例当事人背书。网站与全部代码开源。</div></aside>
-    </div></div></main>'''+footer()+'''</body></html>'''
+    </div></div></main>'''+footer()+'''<div class="andy-contact">
+<span>微信</span> <code>AIPMAndy</code> <button type="button">复制微信号</button>
+<a href="https://x.com/AIPMAndy">X · @AIPMAndy ↗</a>
+<a class="andy-personal" href="https://metaver.vip/">Andy 个人官网 ↗</a>
+<a class="andy-company" href="https://www.a6no1.cn/">公司官网 ↗</a>
+<a href="https://github.com/AIPMAndy/chinese-x-creators">GitHub ↗</a><span role="status"></span>
+</div><script defer src="../assets/andy-contact.js"></script></body></html>'''
 
 
 def main():
