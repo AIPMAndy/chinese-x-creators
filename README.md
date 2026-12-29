@@ -161,7 +161,7 @@ python3 -m http.server 8080 --directory docs
 
 X 原 Creator Revenue Sharing 已在 2026 年 9 月停止，当前规则以 [Original Content Rewards 官方说明](https://help.x.com/en/using-x/original-content-rewards) 为准，禁止刷量、洗稿与伪造互动。
 
-项目由 [AI 酋长 Andy](https://metaver.vip/) 维护。若需要 AI 产品化、个人 AI+IP、求职辅导或企业获客服务，可从 [官网服务页](https://metaver.vip/services) 联系与获取微信方式。咨询服务与所研究对象无商业背书关系。
+项目由 [AI酋长Andy](https://metaver.vip/) 维护。若需要 AI 产品化、个人 AI+IP、求职辅导或企业获客服务，可从 [官网服务页](https://metaver.vip/services) 联系与获取微信方式。咨询服务与所研究对象无商业背书关系。
 
 ## 📄 License
 
@@ -173,7 +173,7 @@ X 原 Creator Revenue Sharing 已在 2026 年 9 月停止，当前规则以 [Ori
 
 <div align="center">
 
-**AI 酋长 Andy** · 星觉科技
+**AI酋长Andy** · 星觉科技
 
 前腾讯/百度 AI 产品负责人 → 大模型公司 VP → AI 创业者
 
@@ -185,3 +185,7 @@ X 原 Creator Revenue Sharing 已在 2026 年 9 月停止，当前规则以 [Ori
 觉得有用，欢迎点个 ⭐ Star，也欢迎提 Issue / PR 一起改进。
 
 </div>
+
+---
+
+微信：`AIPMAndy` · 公司官网：[www.a6no1.cn](https://www.a6no1.cn/) · 个人官网：[metaver.vip](https://metaver.vip/)
