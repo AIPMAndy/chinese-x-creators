@@ -33,7 +33,7 @@ def nav(home=False):
 
 def footer(home=False):
     prefix = "" if home else "../"
-    return f'''<footer class="footer"><div class="wrap footer-inner"><span>© 2026 AI 酋长 Andy · 基于公开资料整理 · 收入不代表收益承诺</span>
+    return f'''<footer class="footer"><div class="wrap footer-inner"><span>© 2026 AI酋长Andy · 基于公开资料整理 · 收入不代表收益承诺</span>
       <div class="footer-links"><a href="{prefix}index.html#method">证据标准</a><a href="{prefix}evidence.html">收入证据</a><a href="{prefix}compare.html">双人对比</a><a href="{prefix}about.html">关于项目</a><a href="{safe_url(CFG['officialWebsite'])}" target="_blank" rel="noopener noreferrer">官方网站</a><a href="{safe_url(CFG['serviceUrl'])}" target="_blank" rel="noopener noreferrer">咨询 / 微信联系</a><a href="https://github.com/{esc(CFG['githubOwner'])}/{esc(CFG['repo'])}" target="_blank" rel="noopener noreferrer">GitHub</a></div>
     </div></footer>'''
 
@@ -44,7 +44,7 @@ def head(title, description, canonical, base=""):
       <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}">
       <meta property="og:url" content="{safe_url(canonical)}"><meta property="og:site_name" content="{esc(CFG['projectName'])}"><meta property="og:locale" content="zh_CN">
       <meta property="og:image" content="{safe_url(CFG['siteUrl']+'assets/og-image.png')}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-      <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{safe_url(CFG['siteUrl']+'assets/og-image.png')}"><meta name="twitter:creator" content="@AIPMAndy"><meta name="author" content="AI 酋长 Andy">
+      <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{safe_url(CFG['siteUrl']+'assets/og-image.png')}"><meta name="twitter:creator" content="@AIPMAndy"><meta name="author" content="AI酋长Andy">
       <link rel="canonical" href="{safe_url(canonical)}"><link rel="icon" type="image/svg+xml" href="{base}assets/logo.svg"><link rel="apple-touch-icon" href="{base}assets/apple-touch-icon.png"><link rel="stylesheet" href="{base}assets/style.css">
       <style>
 .andy-contact{{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:#f3f6f8;color:#23394b;font:500 14px/1.5 system-ui,sans-serif;text-align:center}}
@@ -124,7 +124,7 @@ def home():
     counts = {grade:sum(c.get('evidenceGrade','D') == grade for c in CREATORS) for grade in GRADES}
     def choices(field):
         return ''.join(option(key,key,LABELS.get(key,key)) for key in sorted({c[field] for c in CREATORS}))
-    site_ld=json.dumps({"@context":"https://schema.org","@type":"WebSite","name":CFG['projectName'],"url":CFG['siteUrl'],"inLanguage":"zh-CN","description":"中文 X 创作者商业化研究库：公开证据、收入归因与商业模式拆解。","author":{"@type":"Person","name":"AI 酋长 Andy","alternateName":"AIPMAndy","url":"https://github.com/AIPMAndy","sameAs":["https://x.com/AIPMAndy","https://metaver.vip/"]},"sameAs":["https://github.com/AIPMAndy/chinese-x-creators"]},ensure_ascii=False).replace('<','\\u003c')
+    site_ld=json.dumps({"@context":"https://schema.org","@type":"WebSite","name":CFG['projectName'],"url":CFG['siteUrl'],"inLanguage":"zh-CN","description":"中文 X 创作者商业化研究库：公开证据、收入归因与商业模式拆解。","author":{"@type":"Person","name":"AI酋长Andy","alternateName":"AIPMAndy","url":"https://github.com/AIPMAndy","sameAs":["https://x.com/AIPMAndy","https://metaver.vip/"]},"sameAs":["https://github.com/AIPMAndy/chinese-x-creators"]},ensure_ascii=False).replace('<','\\u003c')
     values = {
         'SCHEMA':site_ld,
         'TOTAL':str(len(CREATORS)),
@@ -152,9 +152,9 @@ def detail(c):
     facts=''.join(f'<div class="fact"><small>{esc(k)}</small><strong>{esc(v)}</strong></div>' for k,v in vals)
     sources=''.join(f'<li><a href="{safe_url(s["url"])}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a><br><small>{esc(s["type"])} · 上次正文检查 {esc(s["checked"])} · {esc(s.get("review_note", ""))}</small></li>' for s in c['sources'])
     desc=c['summary']
-    structured={"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":f"{c['name']}：中文 X 创作者商业化案例","description":desc,"author":{"@type":"Person","name":"AI 酋长 Andy"},"dateModified":c['updatedAt'],"mainEntityOfPage":CFG['siteUrl']+f'cases/{slug}.html'}
+    structured={"@context":"https://schema.org","@type":"Article","inLanguage":"zh-CN","headline":f"{c['name']}：中文 X 创作者商业化案例","description":desc,"author":{"@type":"Person","name":"AI酋长Andy"},"dateModified":c['updatedAt'],"mainEntityOfPage":CFG['siteUrl']+f'cases/{slug}.html'}
     jsonld=json.dumps(structured,ensure_ascii=False).replace('<','\\u003c')
-    return head(f"{c['name']}｜中文 X 商业化案例 - AI 酋长 Andy",desc,CFG['siteUrl']+f'cases/{slug}.html',"../")+f'<script type="application/ld+json">{jsonld}</script>'+nav()+f'''
+    return head(f"{c['name']}｜中文 X 商业化案例 - AI酋长Andy",desc,CFG['siteUrl']+f'cases/{slug}.html',"../")+f'<script type="application/ld+json">{jsonld}</script>'+nav()+f'''
     <main id="main"><div class="wrap"><section class="detail-hero"><div class="breadcrumb"><a href="../index.html">全部案例</a> / {esc(c['name'])}</div><span class="eyebrow">CREATOR FIELD NOTES / {esc(c['category'])}</span>
     <h1>{esc(c['name'])}：<br>{esc(c['focus'])}</h1><p class="detail-lead">{esc(c['headline'])}</p><div class="meta"><span>{esc(c['stage'])}</span><span>{('@'+esc(c['handle'])) if c.get('handle') else 'X 账号身份待核'}</span><span>{esc(c['readMinutes'])} 分钟阅读</span><span>核验 {esc(c['updatedAt'])}</span></div>
     </section><div class="detail-layout"><article class="article"><h2>01 / 先把数字说清楚</h2><div class="fact-grid">{facts}</div>
@@ -166,7 +166,7 @@ def detail(c):
     <h2>06 / 哪些结论不能直接照抄</h2>{li(c['limitations'])}
     <h2>07 / 公开来源</h2><ol class="sources">{sources}</ol>
     <p class="callout">纠错与补充：若发现金额、统计口径或来源有误，请在 GitHub 提交 Issue，并附公开原始链接。我们优先修正错误，不将未经证实的主张包装成成功案例。</p>
-    </article><aside class="aside"><h3>读完了，开始实践。</h3><p>建议先完成一项可验证的产出，再研究营销。工具、咨询、课程各有不同成本，先算清楚。</p><a class="button primary" href="{safe_url(CFG['otherOpenSource'])}" target="_blank" rel="noopener noreferrer">X 保姆级赚钱指南 ↗</a><a class="button secondary" href="{safe_url(CFG['serviceUrl'])}" target="_blank" rel="noopener noreferrer">Andy 咨询 / 微信联系 ↗</a><div class="mini-note">由 AI 酋长 Andy 基于公开资料独立整理，未经案例当事人背书。网站与全部代码开源。</div></aside>
+    </article><aside class="aside"><h3>读完了，开始实践。</h3><p>建议先完成一项可验证的产出，再研究营销。工具、咨询、课程各有不同成本，先算清楚。</p><a class="button primary" href="{safe_url(CFG['otherOpenSource'])}" target="_blank" rel="noopener noreferrer">X 保姆级赚钱指南 ↗</a><a class="button secondary" href="{safe_url(CFG['serviceUrl'])}" target="_blank" rel="noopener noreferrer">Andy 咨询 / 微信联系 ↗</a><div class="mini-note">由 AI酋长Andy 基于公开资料独立整理，未经案例当事人背书。网站与全部代码开源。</div></aside>
     </div></div></main>'''+footer()+'''<div class="andy-contact">
 <span>微信</span> <code>AIPMAndy</code> <button type="button">复制微信号</button>
 <a href="https://x.com/AIPMAndy">X · @AIPMAndy ↗</a>
