@@ -1,13 +1,27 @@
 # 中文 X 千万级商业化研究库
 
-> 📊 中文 X 千万级商业化研究库：29 位创作者公开证据档案、千万级候选、收入归因与可复制的增长路径，每个数字都有出处
+> 📊 中文 X 千万级商业化研究库：29 位创作者公开证据档案、千万级候选、收入归因与可复制的增长路径，引用时请核对原始材料、期间和归因
 
 - 作者：AI酋长Andy（AIPMAndy），官网 https://metaver.vip/
 - 开源仓库：https://github.com/AIPMAndy/chinese-x-creators
 - 在线地址：https://aipmandy.github.io/chinese-x-creators/
 - 许可：MIT
 - 语言：中文（zh-CN）
-- 最近更新：2026-11-06
+- 原目录所列更新日：2026-11-06，引用时按具体记录核对日期
+
+## 只读检索 · 能从一条 B 级收入记录推算个人净利润吗？
+
+不能。以 liu-infoq 为例，证据账本记录的是业务收入转述，期间来自报道语境，个人净利润与 X 平台贡献均未证实。引用时应保留来源、主体、期间和证据等级。 此条原文在本次核对时返回 HTTP 451，未能复核全文。
+
+- [机器可读使用说明](https://aipmandy.github.io/chinese-x-creators/guide.json) · [打开示例](https://aipmandy.github.io/chinese-x-creators/?q=bourneliu66&grade=B#cases) · [读取示例依据](https://aipmandy.github.io/chinese-x-creators/data/revenue_claims.json)
+- 输入示例 `{"q": "bourneliu66", "grade": "B"}`。q 表示姓名、账号或案例编号。category 表示领域。stage 表示研究状态。grade 表示案例等级 B、C 或 D。查某一句主张须另读 evidence_grade。
+- 匹配 `[].id == liu-infoq`。示例结果 `{"id": "liu-infoq", "creator_id": "bourneliu66", "evidence_grade": "B", "metric_type": "business_revenue", "x_attribution": "unknown", "verified_at": "2026-11-04"}`。
+- 清除等级或研究状态，按 creator_id 重查。 来源不能访问时只引用档案的记载，并说明不能复核。 不同主体或期间不能相加。证据等级不能替代审计。
+- 按案例 id 在 creators.json 查人物，再用 creator_id 连接证据账本。查阅原文前不要把收入转述写成已验证利润。
+- 此条档案核对日为 2026-11-04。2026-12-29 本机请求 source_url 返回 HTTP 451，未独立复核报道全文。[档案中所列原文](https://www.infoq.cn/article/07MyWmhiocSah2m9EqOt)。
+- 依据　[收入证据账本](https://aipmandy.github.io/chinese-x-creators/evidence.html) · [逐条证据](https://aipmandy.github.io/chinese-x-creators/data/revenue_claims.json) · [案例原文](https://aipmandy.github.io/chinese-x-creators/cases/bourneliu66.html)
+
+只读取公开页面和静态资料即可，无需登录、上传文件或提交申请。示例输入用于筛选或复算，不存在提交接口。
 
 ## 这是什么
 
@@ -73,7 +87,7 @@ Chinese X Creator Income Handbook · 开源、可核查、持续维护
 - 类型：中文开源项目
 - 许可：MIT
 - 语言：中文
-- 最近更新：2026-11-06
+- 原目录所列更新日：2026-11-06，引用时按具体记录核对日期
 - 仓库：https://github.com/AIPMAndy/chinese-x-creators
 
 ## 相关链接

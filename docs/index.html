@@ -27,6 +27,17 @@
 <link rel="stylesheet" href="assets/catalog.css">
 <!-- Paint the catalog once its labels and cards use the selected language. -->
 <link rel="expect" href="#catalog-controls" blocking="render">
+<link rel="describedby" type="application/json" href="guide.json" title="只读检索说明 · Read-only guide">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPageElement","@id":"https://aipmandy.github.io/chinese-x-creators/#quick-answer","url":"https://aipmandy.github.io/chinese-x-creators/#quick-answer","name":"能从一条 B 级收入记录推算个人净利润吗？","text":"不能。以 liu-infoq 为例，证据账本记录的是业务收入转述，期间来自报道语境，个人净利润与 X 平台贡献均未证实。引用时应保留来源、主体、期间和证据等级。 此条原文在本次核对时返回 HTTP 451，未能复核全文。","inLanguage":"zh-CN","citation":["https://aipmandy.github.io/chinese-x-creators/evidence.html","https://aipmandy.github.io/chinese-x-creators/data/revenue_claims.json","https://aipmandy.github.io/chinese-x-creators/cases/bourneliu66.html"]}</script>
+<style>
+#quick-answer{color:#172447;background:#eef2ff;border-left:4px solid #173dae;margin:28px 0;padding:20px clamp(16px,2.5vw,28px);text-align:left;scroll-margin-top:18px;overflow-wrap:anywhere;min-width:0}
+#quick-answer h2{color:#172447;font-size:clamp(19px,1.55vw,23px);line-height:1.38;letter-spacing:-.025em;margin:0 0 8px;font-weight:700}
+#quick-answer p{font-size:16px;line-height:1.7;margin:0;max-width:78ch;color:#172447}
+#quick-answer .guide-links{display:flex;gap:0 22px;flex-wrap:wrap;padding-top:8px}
+#quick-answer a{font-size:14px;line-height:1.4;font-weight:600;display:inline-flex;align-items:center;min-height:44px;color:#173dae;text-decoration:underline;text-underline-offset:.22em}
+#quick-answer a:focus-visible{outline:3px solid #173dae;outline-offset:3px}
+@media (scripting:none){#language,button[data-copy],.toolbar,#reset,.actions button,.plot{display:none}}
+</style>
 </head><body>
 <a class="skip" href="#cases"><span data-en="Skip to cases">跳到案例库</span></a>
 <header class="wrap"><a class="brand" href="index.html"><b aria-hidden="true">𝕏</b> <span data-en="Creator Index">中文创作者图鉴</span></a><nav><a href="evidence.html"><span data-en="Ledger">收入证据</span></a><a href="compare.html"><span data-en="Compare">双人对比</span></a><a href="#method"><span data-en="Method">方法</span></a><a href="about.html"><span data-en="About (ZH)">关于</span></a></nav><button type="button" class="language" id="language" aria-label="EN · Switch to English" lang="en">EN</button></header>
@@ -281,6 +292,11 @@
 <p id="empty" hidden><span data-en="No results. Try another term or reset filters.">没有匹配项，请更换关键词或重置条件。</span></p>
 <div id="comparison" hidden><span id="names" role="status"></span><button id="cancel"><span data-en="Clear">清空</span></button><a id="compare" href="compare.html"><span data-en="Compare pair">对比两人</span> →</a></div>
 </section>
+<aside id="quick-answer" aria-labelledby="quick-question">
+<h2 id="quick-question"><span data-en="Can a grade B revenue claim establish personal net profit?">能从一条 B 级收入记录推算个人净利润吗？</span></h2>
+<p><span data-en="No. The liu-infoq record describes reported business revenue. Its period is inferred from the article. Neither personal profit nor the share attributable to X is established. Retain source, entity, period and grade. The original returned HTTP 451 during this check. Its full text could not be verified.">不能。以 liu-infoq 为例，证据账本记录的是业务收入转述，期间来自报道语境，个人净利润与 X 平台贡献均未证实。引用时应保留来源、主体、期间和证据等级。 此条原文在本次核对时返回 HTTP 451，未能复核全文。</span></p>
+<div class="guide-links"><a href="evidence.html"><span data-en="Claims ledger">收入证据账本</span></a> <a href="data/revenue_claims.json"><span data-en="Claims data (ZH)">逐条证据</span></a> <a href="cases/bourneliu66.html"><span data-en="Case (ZH)">案例原文</span></a> <a href="llms.txt"><span data-en="Reading guide (ZH)">检索说明</span></a> <a href="guide.json"><span data-en="Read-only JSON">机器可读 JSON</span></a></div>
+</aside>
 <section id="method"><h2><span data-en="Reading revenue claims">读懂收入主张</span></h2>
 <p><span data-en="2 candidates have reported revenue around ¥10M. No independent audit establishes ¥10M in annual personal net income. International cases are benchmarks.">千万级候选共 2 位。尚无独立审计支持个人年净收入达到千万的结论。海外对照样本单列。</span></p>
 <ol><li><span data-en="Identify the recipient. Separate company sales, product receipts and personal profit.">先看主体。把公司收入、产品流水、个人净收入分开。</span></li><li><span data-en="Separate monthly results, annualized estimates and full years.">再查时间。月收入、年化估算和完整年度分开记录。</span></li><li><span data-en="Check channels. Mixed sources cannot establish how much revenue came from X.">最后找来源。网站、社群和搜索流量混在一起时，不推定 X 的独立贡献。</span></li></ol>

@@ -1,0 +1,110 @@
+{
+  "question": "能从一条 B 级收入记录推算个人净利润吗？",
+  "answer": "不能。以 liu-infoq 为例，证据账本记录的是业务收入转述，期间来自报道语境，个人净利润与 X 平台贡献均未证实。引用时应保留来源、主体、期间和证据等级。 此条原文在本次核对时返回 HTTP 451，未能复核全文。",
+  "english": {
+    "question": "Can a grade B revenue claim establish personal net profit?",
+    "answer": "No. The liu-infoq record describes reported business revenue. Its period is inferred from the article. Neither personal profit nor the share attributable to X is established. Retain source, entity, period and grade. The original returned HTTP 451 during this check. Its full text could not be verified."
+  },
+  "sources": [
+    {
+      "title": "收入证据账本",
+      "url": "https://aipmandy.github.io/chinese-x-creators/evidence.html"
+    },
+    {
+      "title": "逐条证据",
+      "url": "https://aipmandy.github.io/chinese-x-creators/data/revenue_claims.json"
+    },
+    {
+      "title": "案例原文",
+      "url": "https://aipmandy.github.io/chinese-x-creators/cases/bourneliu66.html"
+    }
+  ],
+  "inputs": {
+    "q": "姓名、账号或案例编号",
+    "category": "领域",
+    "stage": "研究状态",
+    "grade": "案例等级 B、C 或 D。查某一句主张须另读 evidence_grade。"
+  },
+  "outputs": [
+    "creator_id",
+    "period",
+    "metric_type",
+    "reporting_entity",
+    "evidence_grade",
+    "source_date",
+    "source_url",
+    "verified_at",
+    "source_status",
+    "caveat",
+    "x_attribution"
+  ],
+  "example": {
+    "input": {
+      "q": "bourneliu66",
+      "grade": "B"
+    },
+    "path": "?q=bourneliu66&grade=B#cases",
+    "file": "data/revenue_claims.json",
+    "selector": "[].id == liu-infoq",
+    "expected": {
+      "id": "liu-infoq",
+      "creator_id": "bourneliu66",
+      "evidence_grade": "B",
+      "metric_type": "business_revenue",
+      "x_attribution": "unknown",
+      "verified_at": "2026-11-04"
+    },
+    "fileUrl": "https://aipmandy.github.io/chinese-x-creators/data/revenue_claims.json",
+    "source": {
+      "url": "https://www.infoq.cn/article/07MyWmhiocSah2m9EqOt",
+      "http": 451,
+      "originalRechecked": false
+    }
+  },
+  "errors": {
+    "empty": "清除等级或研究状态，按 creator_id 重查。",
+    "inaccessible": "来源不能访问时只引用档案的记载，并说明不能复核。",
+    "conflict": "不同主体或期间不能相加。证据等级不能替代审计。"
+  },
+  "next": "按案例 id 在 creators.json 查人物，再用 creator_id 连接证据账本。查阅原文前不要把收入转述写成已验证利润。",
+  "origin": "此条档案核对日为 2026-11-04。2026-12-29 本机请求 source_url 返回 HTTP 451，未独立复核报道全文。",
+  "product": "chinese-x-creators",
+  "home": "https://aipmandy.github.io/chinese-x-creators/",
+  "help": "https://aipmandy.github.io/chinese-x-creators/llms.txt",
+  "exampleUrl": "https://aipmandy.github.io/chinese-x-creators/?q=bourneliu66&grade=B#cases",
+  "access": {
+    "method": "GET",
+    "type": "public static files",
+    "login": false,
+    "writes": false,
+    "language": "zh-CN",
+    "scope": "仅查询公开信息，不获取账号权益或操作外部服务。"
+  },
+  "checkedOn": "2026-12-29",
+  "choices": {
+    "stage": [
+      "千万级候选",
+      "海外对照",
+      "百万以下实战",
+      "百万级实战",
+      "研究观察",
+      "身份待核"
+    ],
+    "category": [
+      "AI",
+      "AI / 咨询",
+      "SEO / 出海",
+      "SaaS / 出海",
+      "Web3",
+      "内容",
+      "出海"
+    ],
+    "evidenceGrade": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  "catalog": "data/creators.json",
+  "sourceLocator": "source_url"
+}
