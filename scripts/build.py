@@ -202,7 +202,7 @@ def main():
         for claim in claims:writer.writerow(claim)
     for name in ('creators.json','revenue_claims.json'):
         (OUT/'data'/name).write_bytes((ROOT/'data'/name).read_bytes())
-    (OUT/'index.html').write_text(home(),encoding='utf8')
+    (OUT/'index.html').write_text(home().replace('</body>', '<script data-aw="pv-v1">\n(() => {\n if (location.origin!==\'https://aipmandy.github.io\' || top!==self || window.__awVisible || navigator.doNotTrack===\'1\' || navigator.globalPrivacyControl || navigator.webdriver) return;\n const path=\'/chinese-x-creators/\';\n if (path===\'/\' ? ![\'/\',\'/index.html\'].includes(location.pathname) : !location.pathname.startsWith(path)) return;\n window.__awVisible=true;\n let sent=false;\n function show(){\n  if(sent || document.visibilityState!==\'visible\' || document.prerendering)return;\n  requestAnimationFrame(()=>requestAnimationFrame(()=>{\n   if(sent || document.visibilityState!==\'visible\' || document.prerendering)return;\n   sent=true;\n   document.removeEventListener(\'visibilitychange\',show);\n   fetch(\'https://metaver.vip/api/analytics/collect\',{method:\'POST\',credentials:\'omit\',referrerPolicy:\'no-referrer\',keepalive:true,body:JSON.stringify({type:\'PAGE_VIEW\',path,target:\'pages:visible-v1\'})}).catch(()=>{});\n  }));\n }\n document.addEventListener(\'visibilitychange\',show);\n show();\n})();\n</script>\n</body>'),encoding='utf8')
     for extra in ('about.html','404.html','evidence.html','compare.html'):
         (OUT/extra).write_text((ROOT/'templates'/('site-'+extra)).read_text(encoding='utf8'),encoding='utf8')
     for c in CREATORS:
